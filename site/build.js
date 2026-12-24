@@ -122,9 +122,19 @@ function build() {
       fill(template('list'), { heading, items: posts.map(listItem).join('\n') }));
   }
 
-  const latest = all.sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3).map(listItem).join('\n');
-  write('/', fill(template('home'), { title: SITE, nav: nav('home'), latest }));
-  console.log(`built ${all.length} posts`);
+    const newest = all.sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+  const latest = newest.map(listItem).join('\n');
+  const tiles = newest.map(p => {
+    const img = findImg(p.slug);
+    return `<a class="tile" href="${p.url}">
+      <span class="pic">${img ? `<img src="/${img}" alt="">` : ''}</span>
+      <span class="label">${esc(p.title)}</span>
+    </a>`;
+  }).join('\n');
+  write('/', fill(template('home'), { title: SITE, nav: nav('home'), latest, tiles }));
+  
+  
+  //console.log(`built ${all.length} posts`);
 }
 
 build();
