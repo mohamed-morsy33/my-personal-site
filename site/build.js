@@ -82,10 +82,20 @@ function readPost(section, file) {
 }
 
 const tagList = p => (p.tags ?? []).map(t => `<span class="tag">${esc(t)}</span>`).join(' ');
-const listItem = p => fill(template('list-item'), {
-  url: p.url, title: esc(p.title), date: p.date, description: esc(p.description),
-  status: p.status ? `<span class="status">${esc(p.status)}</span>` : '', tags: tagList(p),
-});
+
+const findImg = slug => ['gif', 'png', 'jpg', 'webp']
+  .map(ext => `prob-img/${slug}.${ext}`)
+  .find(f => fs.existsSync(`static/${f}`));
+
+const listItem = p => {
+  const img = findImg(p.slug);
+  return fill(template('list-item'), {
+    url: p.url, title: esc(p.title), date: p.date, description: esc(p.description),
+    image: img ? `<img src="/${img}" alt="" loading="lazy">` : '',
+    status: p.status && p.status !== 'solved' ? `<span class="status">${esc(p.status)}</span>` : '',
+    tags: tagList(p),
+  });
+};
 
 function build() {
   fs.rmSync('dist', { recursive: true, force: true });

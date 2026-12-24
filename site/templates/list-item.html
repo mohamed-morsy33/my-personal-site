@@ -1,5 +1,8 @@
 <article class="item">
-  <h2><a href="{{url}}">{{title}}</a></h2>
-  <p class="meta">{{date}} {{status}} {{tags}}</p>
-  <p class="description">{{description}}</p>
+  <a class="thumb" href="{{url}}" tabindex="-1" aria-hidden="true">{{image}}</a>
+  <div class="item-text">
+    <h2><a href="{{url}}">{{title}}</a></h2>
+    <p class="description">{{description}}</p>
+    <p class="meta"><span class="date">{{date}}</span> {{status}} {{tags}}</p>
+  </div>
 </article>

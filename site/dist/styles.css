@@ -30,16 +30,21 @@ h1, h2, p { margin: 0; font-size: 16px; font-weight: normal; }
 a { color: #FA5B3D; text-decoration: none; }
 
 .stage {
-    position: relative;
-    width: 1152px;
-    height: 648px;
-    margin: 0 auto;
-    background: url('/img/site-bg.png') no-repeat;
-    overflow: hidden;
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-width: 1152px;
+  min-height: 648px;
+  overflow: hidden;
+  background: url('img/site-bg.png') no-repeat;
+  background-size: 100% 100%;
 }
+.stage .navbar { left: 3.5%; top: 34%; }
+.stage .logo   { left: 3.5%; top: 38.5%; }
+.stage .posts  { left: 3.5%; top: 50%; width: 40%; height: 44%; overflow-y: auto; }
+.stage .cutout { right: 10%; bottom: 5%; height: 86%; }
 
 .stage > * { position: absolute; }
-
 
 .navbar {left: 40px; top: 220px; }
 .navbar a + a::before { content: "+"; margin: 0 8px; }
@@ -80,3 +85,32 @@ a { color: #FA5B3D; text-decoration: none; }
 .figure, .caption { display: block; }
 .caption { font-size: 14px; color: #666; }
 .katex-display { overflow-x: auto; overflow-y: hidden; }
+
+.inner h1 { font-size: 32px; margin-bottom: 24px; }
+
+.list .item {
+  display: grid;
+  grid-template-columns: 128px 1fr;
+  gap: 20px;
+  margin: 0;
+  padding: 20px 0;
+}
+
+.list .item:hover { background: #FFF6DF; }
+.list .thumb { height: 96px; }
+.list .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.list .description { margin: 4px 0 10px; color: #444; }
+.posts .thumb { display: none; }   /* no pictures in the homepage list */
+
+.inner .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.date { margin-right: 6px; }
+.tag, .status { padding: 0 6px; border: 1px solid #000; color: #000; }
+.status { background: #FA5B3D; }
+
+.post p { margin: 0 0 1em; }
+.post h2 { font-size: 24px; margin: 32px 0 12px; }
+
+@media (max-width: 500px) {
+  .list .item { grid-template-columns: 80px 1fr; }
+  .list .thumb { height: 60px; }
+}
