@@ -114,3 +114,14 @@ a { color: #FA5B3D; text-decoration: none; }
   .list .item { grid-template-columns: 80px 1fr; }
   .list .thumb { height: 60px; }
 }
+
+
+:root {
+  --cur-arrow: url('img/cur-arrow.png');
+  --cur-hand: url('img/cur-hand.png');
+  --cur-text: url('img/cur-text.png');
+}
+
+html { cursor: var(--cur-arrow) 0 0, auto; }
+p, h1, h2, h3, li, pre, code, td, blockquote, .katex-display { cursor: var(--cur-text) 7 14, text; }
+a, a *, button, summary { cursor: var(--cur-hand) 9 0, pointer; }
